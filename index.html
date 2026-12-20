@@ -1,836 +1,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PORTFOLIO - AK NAGARAJAN</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-
-    <style>
-        /* =========================================
-           RESET & BASE LAYOUT (DARK MINIMAL)
-           ========================================= */
-        * {
-            box-sizing: border-box;
-            scrollbar-width: thin;
-            scrollbar-color: #27272a transparent;
-        }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-            background: #09090b; /* Deep dark background */
-            color: #fafafa;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        body {
-            height: 100vh;
-            display: flex;
-            overflow: hidden;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        main {
-            flex: 1;
-            height: 100vh;
-            overflow-y: auto;
-            scroll-behavior: smooth;
-            padding: 20px;
-        }
-
-        section {
-            min-height: 90vh;
-            padding: 60px 80px;
-            margin-top: 40px;
-            border-radius: 24px;
-            background: #121214; /* Slightly lighter card background */
-            border: 1px solid #27272a;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            justify-content: center;
-            position: relative;
-        }
-
-        section:first-of-type {
-            margin-top: 0;
-        }
-
-        /* FLUID REVEAL ANIMATION CLASSES */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* =========================================
-           SIDEBAR NAVIGATION (DESKTOP)
-           ========================================= */
-        nav {
-            background: #121214;
-            border: 1px solid #27272a;
-            border-radius: 40px;
-            width: 70px;
-            padding: 25px 0;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin: 0 0 0 20px;
-            align-self: center;
-            height: max-content;
-            position: relative;
-            z-index: 100;
-        }
-
-        nav a {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-decoration: none;
-            color: #a1a1aa;
-            height: 55px;
-            cursor: pointer;
-        }
-
-        nav a .icon-container {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 4px;
-            transition: all 0.3s ease;
-        }
-
-        .material-symbols-outlined {
-            font-size: 22px;
-        }
-
-        nav a:hover .icon-container,
-        nav a.active .icon-container {
-            background: #fafafa;
-            color: #09090b;
-        }
-
-        nav a .label {
-            font: 600 8px 'Montserrat', sans-serif;
-            text-transform: uppercase;
-            transition: 0.3s ease;
-        }
-
-        nav a:hover .label {
-            color: transparent;
-        }
-
-        nav a .label::after {
-            content: attr(data-tip);
-            position: absolute;
-            left: 100%;
-            top: 25px;
-            transform: translateY(-50%);
-            background: #fafafa;
-            color: #09090b;
-            padding: 10px 14px;
-            border-radius: 6px;
-            font: 700 10px 'Montserrat', sans-serif;
-            white-space: nowrap;
-            opacity: 0;
-            transition: 0.3s ease;
-            pointer-events: none;
-            z-index: 10;
-        }
-
-        nav a:hover .label::after {
-            opacity: 1;
-            margin-left: 20px;
-        }
-
-        /* =========================================
-           SHARED TYPOGRAPHY & PILLS
-           ========================================= */
-        .section-wrapper {
-            width: 100%;
-            max-width: 1000px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .eyebrow {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 0 0 14px 0;
-            color: #3b82f6; /* Minimal blue accent */
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(44px, 5.5vw, 68px);
-            font-weight: 900;
-            letter-spacing: -1.5px;
-            line-height: 1.05;
-            margin: 0 0 30px 0;
-            color: #fafafa;
-        }
-
-        .pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 30px;
-        }
-
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            min-height: 38px;
-            padding: 0 16px;
-            border: 1px solid #27272a;
-            border-radius: 8px;
-            background: #18181b;
-            color: #a1a1aa;
-            font-size: 12px;
-            font-weight: 600;
-            transition: all 0.3s ease; /* Fluid transition, no popping */
-        }
-
-        .pill .material-symbols-outlined {
-            font-size: 16px;
-            color: #3b82f6;
-        }
-
-        /* Subtle Hover - No overhover */
-        .pill:hover {
-            border-color: #3f3f46;
-            color: #fafafa;
-            background: #27272a;
-        }
-
-        /* =========================================
-           1. STUDIES SECTION (Dark Gradient Overlay)
-           ========================================= */
-        #studies {
-            overflow: hidden;
-        }
-
-        /* Deep dark fade overlay over the image */
-        #studies::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, 
-                rgba(9, 9, 11, 1) 0%, 
-                rgba(9, 9, 11, 0.95) 40%, 
-                rgba(9, 9, 11, 0.7) 65%, 
-                rgba(9, 9, 11, 0.3) 100%);
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .studies-content {
-            position: relative;
-            z-index: 2;
-            max-width: 650px;
-        }
-
-        .studies-content h2 {
-            font-size: clamp(18px, 2.4vw, 25px);
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            margin: 0 0 20px 0;
-            color: #e4e4e7;
-        }
-
-        .info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 15px;
-            color: #a1a1aa;
-            font-size: 14px;
-            font-weight: 500;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .info:hover {
-            color: #fafafa;
-        }
-
-        .college {
-            color: #fafafa;
-            font-size: 15px;
-            font-weight: 700;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-            text-decoration-color: #3f3f46;
-        }
-
-        .college:hover {
-            text-decoration-color: #fafafa;
-        }
-
-        .studies-content .material-symbols-outlined {
-            font-size: 20px;
-            color: #3b82f6;
-        }
-
-        /* =========================================
-           2. SKILLS & 3. INTERESTS CARDS
-           ========================================= */
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 20px;
-            width: 100%;
-        }
-
-        .feature-card {
-            background: #18181b;
-            border: 1px solid #27272a;
-            border-radius: 16px;
-            padding: 28px;
-            transition: border-color 0.4s ease; /* No transform translateY, just clean border fade */
-        }
-
-        .feature-card:hover {
-            border-color: #52525b;
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .card-header .material-symbols-outlined {
-            font-size: 24px;
-            color: #fafafa;
-            background: #27272a;
-            padding: 8px;
-            border-radius: 8px;
-            transition: background 0.3s ease;
-        }
-
-        .feature-card:hover .card-header .material-symbols-outlined {
-            background: #3b82f6;
-        }
-
-        .card-header h3 {
-            margin: 0;
-            font-size: 16px;
-            font-weight: 700;
-            color: #fafafa;
-        }
-
-        .feature-card p {
-            margin: 0;
-            color: #a1a1aa;
-            font-size: 14px;
-            line-height: 1.6;
-            font-weight: 500;
-        }
-
-        .feature-card .pills {
-            margin-top: 20px;
-            gap: 8px;
-        }
-
-        /* =========================================
-           4. EXPERIENCE / PROJECTS SECTION
-           ========================================= */
-        .project-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            width: 100%;
-        }
-
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            background: #18181b;
-            border: 1px solid #27272a;
-            border-radius: 16px;
-            padding: 28px 32px;
-            transition: border-color 0.4s ease;
-        }
-
-        .project-card:hover {
-            border-color: #52525b;
-        }
-
-        .project-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-
-        .project-top h3 {
-            margin: 0;
-            font-size: 18px;
-            font-weight: 700;
-            color: #fafafa;
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: #a1a1aa;
-            font-size: 12px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .project-link:hover {
-            color: #fafafa;
-        }
-
-        .project-card p {
-            margin: 0 0 20px 0;
-            color: #a1a1aa;
-            font-size: 14px;
-            line-height: 1.6;
-            font-weight: 500;
-        }
-
-        .project-card .pills {
-            margin-top: 0;
-        }
-
-        /* =========================================
-           5. SOCIAL & CONTACT SECTION
-           ========================================= */
-        .social-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            width: 100%;
-        }
-
-        .social-card {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 20px 24px;
-            background: #18181b;
-            border: 1px solid #27272a;
-            border-radius: 16px;
-            text-decoration: none;
-            color: #fafafa;
-            transition: border-color 0.4s ease, background 0.4s ease;
-        }
-
-        .social-card:hover {
-            background: #27272a;
-            border-color: #3f3f46;
-        }
-
-        .social-card .material-symbols-outlined {
-            font-size: 24px;
-            color: #a1a1aa;
-            background: #09090b;
-            padding: 10px;
-            border-radius: 10px;
-            transition: color 0.3s ease;
-        }
-
-        .social-card:hover .material-symbols-outlined {
-            color: #fafafa;
-        }
-
-        .social-meta span {
-            display: block;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #71717a;
-            margin-bottom: 4px;
-        }
-
-        .social-meta strong {
-            font-size: 13px;
-            font-weight: 600;
-            word-break: break-all;
-        }
-
-        /* =========================================
-           RESPONSIVE & DYNAMIC ISLAND NAV (MOBILE)
-           ========================================= */
-        @media (max-width: 768px) {
-            body {
-                display: block;
-            }
-            
-            main {
-                padding: 15px 15px 120px 15px; 
-            }
-            
-            section {
-                padding: 40px 24px;
-                border-radius: 20px;
-            }
-
-            .section-title {
-                font-size: clamp(34px, 8vw, 44px);
-            }
-
-            /* Bottom Floating Dynamic Island Nav */
-            nav {
-                position: fixed;
-                bottom: 20px;
-                left: 50%;
-                transform: translateX(-50%);
-                flex-direction: row;
-                width: max-content;
-                padding: 10px 15px;
-                margin: 0;
-                background: rgba(18, 18, 20, 0.85); /* Dark translucent */
-                backdrop-filter: blur(16px);
-                -webkit-backdrop-filter: blur(16px);
-                border: 1px solid rgba(255,255,255,0.05);
-                border-radius: 50px;
-                gap: 10px;
-                z-index: 1000;
-            }
-
-            nav a {
-                height: auto;
-                justify-content: center;
-            }
-
-            nav a .icon-container {
-                width: 44px;
-                height: 44px;
-                margin-bottom: 0;
-                background: transparent;
-                color: #71717a;
-            }
-
-            nav a.active .icon-container {
-                background: #fafafa;
-                color: #09090b;
-                width: 65px; 
-                border-radius: 30px;
-            }
-
-            nav a .label,
-            nav a .label::after {
-                display: none !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AK Nagarajan — Software Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400&display=block" rel="stylesheet">
+<style>
+
+
+:root{--bg:#F4F2EC;--ink:#0F172A;--ink2:#334155;--mut:#475569;--sub:#64748B;--dmut:#9CA3AF;--ind:#4F46E5;--inds:#818CF8;--em:#10B981;--emi:#047857;--emb:#34D399;--fd:'Bricolage Grotesque',sans-serif;--fs:'Instrument Serif',serif;--fn:'Plus Jakarta Sans',sans-serif;--fm:'JetBrains Mono',monospace}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fn);color:var(--ink);background:var(--bg);background-image:linear-gradient(to right,rgba(15,23,42,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(15,23,42,.03) 1px,transparent 1px);background-size:48px 48px;-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;object-fit:contain;flex-shrink:0}
+.material-symbols-outlined{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle}
+.card,.dark,.well,.wdark,.pill,.stage{border-radius:20px}
+.card{background:#FCFBF8;border:1px solid rgba(15,23,42,.08);box-shadow:0 8px 20px -12px rgba(15,23,42,.08)}
+.dark{background:#121419;border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 24px -12px rgba(15,23,42,.35);color:#fff}
+.well{background:#EFECE4;border:1px solid rgba(15,23,42,.05)}
+.wdark{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.pill{background:#fff;border:1px solid rgba(15,23,42,.09)}
+.stage{background:#F6F4EE;border:1px solid rgba(15,23,42,.07)}
+.btn{background:#14161B;color:#fff;border:1px solid rgba(255,255,255,.12)}
+.shell{max-width:1400px;min-height:100dvh;margin:0 auto;padding:clamp(10px,1.8dvh,20px) clamp(14px,2.2vw,28px);display:flex;align-items:stretch;gap:clamp(12px,1.8vw,22px)}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+section.sec{display:none;flex-direction:column;gap:clamp(10px,1.6dvh,18px);flex:1;min-height:0}
+section.sec.on{display:flex}
+.col{display:flex;flex-direction:column}.row{display:flex;align-items:center}.btw{display:flex;align-items:center;justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
+.g6{gap:6px}.g8{gap:8px}.g12{gap:12px}
+.pad{padding:clamp(12px,2dvh,24px) clamp(14px,2vw,24px);display:flex;flex-direction:column;gap:clamp(10px,1.5dvh,16px)}
+.phero{padding:clamp(14px,2.4dvh,28px) clamp(16px,2.2vw,26px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,1.6dvh,18px)}
+.gr12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.6dvh,18px);align-items:stretch;flex:1;min-height:0}
+.c7{grid-column:span 7;min-width:0}.c5{grid-column:span 5;min-width:0}
+.gr2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6dvh,18px);flex:1;align-content:stretch}
+.gr2s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2dvh,12px);flex:1;align-content:stretch}
+.gr3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.gr4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:clamp(10px,1.5dvh,16px)}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4dvh,14px);flex:1;align-content:stretch}
+.mono{font-family:var(--fm)}.ci{color:var(--ind)}.cis{color:var(--inds)}.ce{color:var(--em)}.ceb{color:var(--emb)}.cm{color:var(--mut)}.cs{color:var(--sub)}.cdm{color:var(--dmut)}
+.eye{font:700 9px var(--fm);text-transform:uppercase;letter-spacing:.14em;color:var(--ind)}
+.ptag{padding:4px 10px;border-radius:999px;white-space:nowrap}
+.dock-w{flex-shrink:0;display:flex;align-items:center}
+.dock{width:clamp(62px,4.8vw,74px);border-radius:26px;padding:clamp(10px,1.8dvh,20px) 6px;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.3dvh,12px)}
+.dl{width:100%;padding:3px 0;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.di{width:clamp(30px,4dvh,38px);height:clamp(30px,4dvh,38px);border-radius:11px;background:rgba(255,255,255,.05);color:#CBD5E1;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,2dvh,19px)}
+.dl.on .di{background:#fff;color:#0F1115}
+.dlbl{font:600 clamp(7.5px,.95dvh,8.5px) var(--fm);text-transform:uppercase;letter-spacing:.1em;color:var(--dmut)}
+.dl.on .dlbl{color:#fff}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:clamp(6px,1.1dvh,12px);border-bottom:1px solid rgba(15,23,42,.1);gap:12px;flex-shrink:0}
+.bc{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;margin-bottom:4px;font:600 9px var(--fm);text-transform:uppercase;letter-spacing:.15em;color:var(--mut)}
+.pt{font:800 clamp(20px,2.6vw,30px)/1 var(--fd);letter-spacing:-.03em}
+.pti{font:italic 400 clamp(22px,2.8vw,34px) var(--fs);color:var(--ink2);padding-left:4px}
+.sp{display:inline-flex;align-items:center;gap:7px;padding:clamp(5px,.8dvh,7px) 13px;border-radius:999px;font:600 10.5px var(--fm);letter-spacing:.03em;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:999px;background:var(--em);flex-shrink:0}.dsm{width:6px;height:6px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:clamp(7px,1.2dvh,13px);border-bottom:1px solid rgba(15,23,42,.08);flex-shrink:0}
+.chd{border-bottom-color:rgba(255,255,255,.1)}
+.chi{width:clamp(32px,4dvh,40px);height:clamp(32px,4dvh,40px);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.cht{font:700 clamp(15px,1.95dvh,19px)/1.2 var(--fd);letter-spacing:-.015em}
+.chs{font-size:clamp(10.5px,1.25dvh,12px);color:var(--mut);padding-top:1px}.chd .chs{color:var(--dmut)}
+.etag{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;font:600 10px var(--fm);color:var(--ink2)}
+.otag{padding:4px 10px;border-radius:999px;background:#ECFDF5;border:1px solid #A7F3D0;font:700 9px var(--fm);text-transform:uppercase;letter-spacing:.12em;color:var(--emi)}
+.otags{font:700 10.5px var(--fn);text-transform:none;letter-spacing:0}
+.hn{font:800 clamp(26px,4.4dvh,48px)/.95 var(--fd);letter-spacing:-.035em}
+.hq{font:italic clamp(16px,2.2dvh,23px)/1.25 var(--fs);color:var(--ink2)}
+.hb{font-size:clamp(12px,1.5dvh,14.5px);color:var(--mut);line-height:1.5;max-width:580px}
+.mc{border-radius:11px;padding:clamp(7px,1dvh,10px) 11px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600}
+.ctar{display:flex;align-items:center;gap:8px;padding-top:clamp(8px,1.2dvh,12px);border-top:1px solid rgba(15,23,42,.08);flex-wrap:wrap}
+.ctab{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap}
+.ctab img{width:15px;height:15px}
+.mb{border-radius:14px;padding:clamp(9px,1.4dvh,15px) clamp(11px,1.3vw,15px);display:flex;flex-direction:column;justify-content:center;gap:3px}
+.mt{display:flex;align-items:center;justify-content:space-between;font:600 9px var(--fm);text-transform:uppercase;letter-spacing:.1em;color:var(--dmut)}
+.mv{font:700 clamp(14px,1.85dvh,17px)/1.2 var(--fd);color:#fff;padding-top:2px}.mvs{font-size:clamp(12.5px,1.65dvh,14.5px)}
+.ms{font-size:10.5px;color:var(--dmut)}
+.df{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:clamp(8px,1.2dvh,12px);border-top:1px solid rgba(255,255,255,.1)}
+.fm{border-radius:11px;padding:clamp(6px,1dvh,9px) 10px;display:flex;flex-direction:column}
+.fmk{font:600 8px var(--fm);text-transform:uppercase;letter-spacing:.1em;color:var(--dmut)}
+.fmv{font-size:11px;font-weight:700;color:#fff;padding-top:1px}
+.dr{border-radius:12px;padding:clamp(7px,1.2dvh,13px) 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1}
+.dri{width:clamp(26px,3.4dvh,34px);height:clamp(26px,3.4dvh,34px);border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.drl{font-size:11.5px;color:var(--dmut)}.drv{font:700 clamp(12px,1.4dvh,13px) var(--fd);text-align:right}
+.cc{border-radius:15px;padding:clamp(10px,1.5dvh,16px) 14px;display:flex;align-items:center;gap:10px}
+.cl{width:clamp(36px,4.6dvh,46px);height:clamp(36px,4.6dvh,46px);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cl img{width:clamp(22px,2.8dvh,28px);height:clamp(22px,2.8dvh,28px)}.clw img{width:clamp(28px,3.6dvh,36px);height:clamp(20px,2.5dvh,26px)}
+.cts{font:700 clamp(13px,1.5dvh,14.5px) var(--fd)}.csx{font-size:10.5px;color:var(--mut);line-height:1.3}
+.prh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:clamp(8px,1.2dvh,12px);border-bottom:1px solid rgba(15,23,42,.07)}
+.prs{font:500 9.5px var(--fm);color:var(--sub)}.prt{font:700 clamp(15.5px,2dvh,19px)/1.2 var(--fd);letter-spacing:-.02em}
+.mp{padding:4px 10px;border-radius:999px;font:600 9.5px var(--fm);white-space:nowrap;flex-shrink:0}
+.prd{font-size:clamp(11.5px,1.45dvh,13.5px);color:var(--mut);line-height:1.45}
+.ck{border-radius:11px;padding:clamp(6px,1dvh,10px) 10px;display:flex;align-items:center;gap:7px;font-size:clamp(10.5px,1.25dvh,11.5px);font-weight:600}
+.prf{padding-top:clamp(8px,1.2dvh,12px);border-top:1px solid rgba(15,23,42,.07);display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.tp{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:600;color:#111827;white-space:nowrap}
+.tp img{width:13px;height:13px}.idx{font:700 9.5px var(--fm);color:#94A3B8}
+.skp,.it{border-radius:13px;display:flex;align-items:center;gap:10px;height:100%}
+.skp{padding:clamp(9px,1.6dvh,17px) clamp(11px,1.2vw,15px)}
+.it{padding:clamp(7px,1.2dvh,13px) 12px}
+.ski{width:clamp(30px,4dvh,40px);height:clamp(30px,4dvh,40px);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ski img{width:clamp(17px,2.3dvh,22px);height:clamp(17px,2.3dvh,22px)}
+.skn{font:700 clamp(12.5px,1.55dvh,14.5px) var(--fd)}.skr{font:500 9.5px var(--fm);color:var(--sub);margin-top:1px}
+.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:10px;flex:1}
+.sb{border-radius:15px;padding:clamp(10px,1.7dvh,18px) 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:clamp(6px,1.1dvh,12px);height:100%}
+.sb .btw{width:100%}.sb img{width:clamp(28px,4dvh,42px);height:clamp(28px,4dvh,42px)}
+.dy{font:600 10.5px var(--fm);color:var(--emb)}.st{font:700 clamp(12px,1.45dvh,13.5px) var(--fd);line-height:1.2}.ss{font-size:10.5px;color:var(--sub);margin-top:2px}
+.sa{width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.fb{padding:4px 11px;border-radius:999px;font:600 10px var(--fm);color:var(--ink2);white-space:nowrap}
+.itb{width:clamp(28px,3.6dvh,36px);height:clamp(28px,3.6dvh,36px);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.eh{padding:clamp(12px,1.8dvh,22px) clamp(16px,2vw,24px);display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,22px);flex-shrink:0}
+.et{font:800 clamp(20px,2.4vw,30px)/1.1 var(--fd);letter-spacing:-.025em}
+.el{font:italic clamp(15px,1.6vw,20px) var(--fs);color:var(--ink2);display:flex;align-items:center;gap:6px}
+.ed{font-size:clamp(11.5px,1.35dvh,13px);color:var(--mut);max-width:620px;line-height:1.45}
+.ea{width:236px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}
+.db{border-radius:14px;padding:clamp(8px,1.2dvh,14px);display:flex;align-items:center;gap:12px}
+.dbi{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+.rb{border-radius:11px;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;font:500 11.5px var(--fm)}
+.ct{font:800 clamp(24px,3.2vw,38px)/.95 var(--fd);letter-spacing:-.035em}
+.csub{font:italic clamp(15px,1.9dvh,19px)/1.25 var(--fs);color:#CBD5E1}
+.cdesc{font-size:clamp(11.5px,1.4dvh,13px);color:var(--dmut);line-height:1.45}
+.cchip{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;font-size:10.5px;font-weight:600}
+.cloc{padding:4px 9px;border-radius:999px;font:600 9px var(--fm);text-transform:uppercase;letter-spacing:.12em;color:var(--dmut)}
+.cfr{border-radius:11px;padding:clamp(7px,1dvh,11px) 12px;display:flex;justify-content:space-between;gap:10px;font-size:11.5px}
+.cfw{padding-top:clamp(8px,1.2dvh,12px);border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.ccard{padding:clamp(14px,2.2dvh,24px) clamp(14px,2vw,22px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(8px,1.4dvh,16px);height:100%}
+.clogo{width:clamp(40px,5.2dvh,50px);height:clamp(40px,5.2dvh,50px);border-radius:13px;display:flex;align-items:center;justify-content:center}
+.clogo img{width:clamp(24px,3dvh,30px);height:clamp(24px,3dvh,30px)}
+.cval{font:700 clamp(14px,1.6vw,17.5px) var(--fd);letter-spacing:-.02em;overflow-wrap:anywhere;margin:3px 0}
+.cf{padding-top:clamp(8px,1.2dvh,12px);border-top:1px solid rgba(15,23,42,.08);display:flex;align-items:center;justify-content:space-between}
+.ccta{font:700 12px var(--fd)}.ac{width:26px;height:26px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.i14{font-size:14px}.i15{font-size:15px}.i16{font-size:16px}.i17{font-size:17px}.i18{font-size:18px}
+@media(min-width:1025px) and (min-height:760px){html,body,.shell{height:100dvh;overflow:hidden}}
+@media(max-width:1024px){.shell{flex-direction:column;align-items:stretch;padding:12px 14px 28px;gap:14px}.dock-w{position:sticky;top:8px;z-index:40;width:100%}.dock{width:100%;flex-direction:row;justify-content:space-between;padding:8px;border-radius:20px;gap:4px}.dl{min-width:0;flex:1;padding:4px 2px}.gr12,.gr2,.pipe{grid-template-columns:minmax(0,1fr)}.c7,.c5{grid-column:span 1}.sa{display:none}.eh{flex-direction:column;align-items:flex-start}.ea{width:100%}}
+@media(max-width:640px){.shell{padding:10px 10px 24px}.ph,.prh{flex-direction:column;align-items:flex-start}.phero,.pad,.eh,.ccard{padding:14px;border-radius:16px}.gr2s,.df,.sgrid{grid-template-columns:minmax(0,1fr)}.di{width:30px;height:30px;font-size:16px}.dlbl{font-size:7.5px;letter-spacing:.05em}}
+@media print{body{background:#fff}.dock-w{display:none}.shell{height:auto;padding:0;max-width:100%;display:block;overflow:visible}main{gap:24px}section.sec{display:flex}.card,.dark{box-shadow:none;break-inside:avoid}.dark{background:#121419!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+</style>
 </head>
 <body>
-
-    <!-- SIDEBAR / BOTTOM DYNAMIC ISLAND NAVIGATION -->
-    <nav>
-        <a href="#studies" class="nav-link active">
-            <div class="icon-container"><span class="material-symbols-outlined">school</span></div>
-            <span class="label" data-tip="STUDIES">Studies</span>
-        </a>
-        <a href="#skills" class="nav-link">
-            <div class="icon-container"><span class="material-symbols-outlined">psychology</span></div>
-            <span class="label" data-tip="SKILLS">Skills</span>
-        </a>
-        <a href="#interests" class="nav-link">
-            <div class="icon-container"><span class="material-symbols-outlined">favorite</span></div>
-            <span class="label" data-tip="INTERESTS">Interests</span>
-        </a>
-        <a href="#experience" class="nav-link">
-            <div class="icon-container"><span class="material-symbols-outlined">work</span></div>
-            <span class="label" data-tip="EXPERIENCE">Experience</span>
-        </a>
-        <a href="#social" class="nav-link">
-            <div class="icon-container"><span class="material-symbols-outlined">share</span></div>
-            <span class="label" data-tip="SOCIALS">Social</span>
-        </a>
-    </nav>
-
-    <!-- MAIN CONTENT AREA -->
-    <main>
-
-        <!-- 1. STUDIES -->
-        <section id="studies" class="reveal" style="background: url('img/college.jpg') center right / cover no-repeat">
-            <div class="studies-content">
-                <p class="eyebrow">Academic Profile</p>
-                <h1 class="section-title">Education</h1>
-
-                <h2>B.Tech in Computer Science &amp; Engineering</h2>
-
-                <a class="info college" href="https://www.yvu.edu.in/" target="_blank" rel="noopener noreferrer">
-                    YSR Engineering College of Yogi Vemana University
-                </a>
-
-                <a class="info" href="https://www.google.com/maps/search/?api=1&query=QH54+MV9" target="_blank" rel="noopener noreferrer">
-                    <span class="material-symbols-outlined">location_on</span>
-                    Proddatur, YSR District, Andhra Pradesh
-                </a>
-
-                <div class="pills">
-                    <div class="pill">
-                        <span class="material-symbols-outlined">school</span>
-                        3rd Year
-                    </div>
-                    <div class="pill">
-                        <span class="material-symbols-outlined">calendar_month</span>
-                        Batch: 2024-2028
-                    </div>
-                    <div class="pill">
-                        <span class="material-symbols-outlined">trending_up</span>
-                        CGPA: 7+
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. SKILLS -->
-        <section id="skills" class="reveal">
-            <div class="section-wrapper">
-                <p class="eyebrow">Technical Arsenal</p>
-                <h1 class="section-title">Skills &amp; Stack</h1>
-
-                <div class="card-grid">
-                    <div class="feature-card">
-                        <div class="card-header">
-                            <span class="material-symbols-outlined">dns</span>
-                            <h3>Backend &amp; Database</h3>
-                        </div>
-                        <p>Building secure APIs, routing, and structuring relational databases.</p>
-                        <div class="pills">
-                            <div class="pill">PHP &amp; PDO</div>
-                            <div class="pill">Node.js &amp; Express</div>
-                            <div class="pill">MySQL</div>
-                        </div>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="card-header">
-                            <span class="material-symbols-outlined">code</span>
-                            <h3>Frontend Development</h3>
-                        </div>
-                        <p>Writing clean markup and dynamic single-page applications.</p>
-                        <div class="pills">
-                            <div class="pill">HTML5</div>
-                            <div class="pill">Vanilla CSS</div>
-                            <div class="pill">Vanilla JS</div>
-                            <div class="pill">React.js</div>
-                        </div>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="card-header">
-                            <span class="material-symbols-outlined">build</span>
-                            <h3>Tools &amp; Environment</h3>
-                        </div>
-                        <p>Configuring local development environments and managing source code.</p>
-                        <div class="pills">
-                            <div class="pill">XAMPP</div>
-                            <div class="pill">GitHub</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. INTERESTS -->
-        <section id="interests" class="reveal">
-            <div class="section-wrapper">
-                <p class="eyebrow">Beyond the Screen</p>
-                <h1 class="section-title">Interests</h1>
-
-                <div class="card-grid">
-                    <div class="feature-card">
-                        <div class="card-header">
-                            <span class="material-symbols-outlined">music_note</span>
-                            <h3>Dance Training</h3>
-                        </div>
-                        <p>Practicing choreography and expressive movement through regular instruction.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="card-header">
-                            <span class="material-symbols-outlined">edit_note</span>
-                            <h3>Tamil Poetry</h3>
-                        </div>
-                        <p>Reading, composing, and refining Tamil verse.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <div class="card-header">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <h3>Automotive Aesthetics</h3>
-                        </div>
-                        <p>Appreciating high-contrast automotive design and minimal dark UI themes.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. EXPERIENCE & PROJECTS -->
-        <section id="experience" class="reveal">
-            <div class="section-wrapper">
-                <p class="eyebrow">Featured Work</p>
-                <h1 class="section-title">Projects</h1>
-
-                <div class="project-list">
-                    <div class="project-card">
-                        <div class="project-top">
-                            <h3>AK Fabrics — B2B Wholesale Platform</h3>
-                            <a class="project-link" href="https://akfabrics.gt.tc" target="_blank" rel="noopener noreferrer">
-                                akfabrics.gt.tc
-                                <span class="material-symbols-outlined" style="font-size: 14px;">open_in_new</span>
-                            </a>
-                        </div>
-                        <p>Developed a live B2B e-commerce platform for unstitched textiles with catalog management and order workflows.</p>
-                        <div class="pills">
-                            <div class="pill">PHP &amp; PDO</div>
-                            <div class="pill">MySQL</div>
-                            <div class="pill">HTML5 &amp; Vanilla CSS</div>
-                        </div>
-                    </div>
-
-                    <div class="project-card">
-                        <div class="project-top">
-                            <h3>Smart Library System (YSREC)</h3>
-                            <span class="project-link">
-                                <span class="material-symbols-outlined" style="font-size: 14px;">qr_code_scanner</span>
-                                Campus System
-                            </span>
-                        </div>
-                        <p>Built a localized library platform featuring real-time QR scanning, automated inventory tracking, and due balance calculations.</p>
-                        <div class="pills">
-                            <div class="pill">React.js</div>
-                            <div class="pill">Node.js &amp; Express</div>
-                            <div class="pill">MySQL</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. SOCIAL & CONTACT -->
-        <section id="social" class="reveal">
-            <div class="section-wrapper">
-                <p class="eyebrow">Get In Touch</p>
-                <h1 class="section-title">Connect</h1>
-
-                <div class="social-grid">
-                    <a class="social-card" href="https://www.linkedin.com/in/ak-nagarajan-069b67429?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">
-                        <span class="material-symbols-outlined">work</span>
-                        <div class="social-meta">
-                            <span>LinkedIn</span>
-                            <strong>Nagarajan AK</strong>
-                        </div>
-                    </a>
-
-                    <a class="social-card" href="https://github.com/aknagarajan2007" target="_blank" rel="noopener noreferrer">
-                        <span class="material-symbols-outlined">terminal</span>
-                        <div class="social-meta">
-                            <span>GitHub</span>
-                            <strong>@aknagarajan2007</strong>
-                        </div>
-                    </a>
-                    
-                    <a class="social-card" href="mailto:nagarajan.ak786@gmail.com">
-                        <span class="material-symbols-outlined">mail</span>
-                        <div class="social-meta">
-                            <span>Email</span>
-                            <strong>nagarajan.ak786@gmail.com</strong>
-                        </div>
-                    </a>
-
-                    <a class="social-card" href="tel:+919344082260">
-                        <span class="material-symbols-outlined">call</span>
-                        <div class="social-meta">
-                            <span>Phone</span>
-                            <strong>+91 9344082260</strong>
-                        </div>
-                    </a>
-
-                    <div class="social-card" style="cursor: default;">
-                        <span class="material-symbols-outlined">my_location</span>
-                        <div class="social-meta">
-                            <span>Location</span>
-                            <strong>Nagari, Andhra Pradesh</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- JS: SCROLL-SPY & FLUID REVEAL ANIMATIONS -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const mainContainer = document.querySelector('main');
-            const sections = document.querySelectorAll('main section');
-            const navLinks = document.querySelectorAll('nav .nav-link');
-
-            // Scroll-spy for Navigation
-            const navObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const id = entry.target.getAttribute('id');
-                        navLinks.forEach(link => {
-                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-                        });
-                    }
-                });
-            }, {
-                root: mainContainer,
-                threshold: 0.5
-            });
-
-            // Fluid Reveal Animation for Sections
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, {
-                root: mainContainer,
-                threshold: 0.15 
-            });
-
-            sections.forEach(section => {
-                navObserver.observe(section);
-                revealObserver.observe(section);
-            });
-            
-            // Trigger animation for the first section on load
-            setTimeout(() => {
-                const firstSection = document.getElementById('studies');
-                if(firstSection) firstSection.classList.add('active');
-            }, 100);
-        });
-    </script>
-
+<div class="shell">
+<aside class="dock-w" aria-label="Portfolio sections">
+<nav class="dark dock">
+<a href="#profile" class="dl on" aria-current="page"><span class="di"><span class="material-symbols-outlined">person</span></span><span class="dlbl">Profile</span></a>
+<a href="#projects" class="dl"><span class="di"><span class="material-symbols-outlined">code_blocks</span></span><span class="dlbl">Projects</span></a>
+<a href="#stack" class="dl"><span class="di"><span class="material-symbols-outlined">psychology</span></span><span class="dlbl">Stack</span></a>
+<a href="#dsa" class="dl"><span class="di"><span class="material-symbols-outlined">terminal</span></span><span class="dlbl">DSA</span></a>
+<a href="#education" class="dl"><span class="di"><span class="material-symbols-outlined">school</span></span><span class="dlbl">Edu</span></a>
+<a href="#contact" class="dl"><span class="di"><span class="material-symbols-outlined">alternate_email</span></span><span class="dlbl">Contact</span></a>
+</nav>
+</aside>
+<main>
+<section id="profile" class="sec on">
+<header class="ph"><div><div class="bc pill">Engineering Portfolio</div><h1 class="pt">Profile &amp; <span class="pti">Core Focus</span></h1></div><span class="sp btn"><span class="dot"></span>SWE Intern · Chennai &amp; Remote</span></header>
+<div class="gr12">
+<article class="c7 card phero">
+<div class="btw wrap g8"><span class="etag well"><span class="material-symbols-outlined i14 ci">school</span>B.Tech CSE · Class of 2028 · YSREC</span><span class="otag">2027 Internships Open</span></div>
+<div class="col g8"><h2 class="hn">AK Nagarajan</h2><p class="hq">Architecting resilient microservices, full-stack web apps, and agentic AI.</p><p class="hb">3rd-year Computer Science undergraduate building <strong>Java &amp; Spring Boot</strong> backend services, <strong>Next.js &amp; TypeScript</strong> interfaces, and <strong>Cloud &amp; RAG</strong> pipelines.</p></div>
+<div class="gr3"><div class="well mc"><span class="material-symbols-outlined i15 ci">verified</span><span>Spring Boot &amp; OAuth2</span></div><div class="well mc"><span class="material-symbols-outlined i15 ci">bolt</span><span>Next.js &amp; TypeScript</span></div><div class="well mc"><span class="material-symbols-outlined i15 ci">deployed_code</span><span>Kubernetes &amp; RAG</span></div></div>
+<div class="ctar"><a href="mailto:nagarajan.ak786@gmail.com" class="ctab btn"><span class="material-symbols-outlined i16">mail</span><span>nagarajan.ak786@gmail.com</span></a><a href="https://github.com/aknagarajan2007" class="ctab pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub"><span>aknagarajan2007</span></a><a href="https://www.linkedin.com/in/ak-nagarajan-069b67429" class="ctab pill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn"><span>LinkedIn</span></a></div>
+</article>
+<aside class="c5 dark pad">
+<div class="ch chd"><div class="row g12 grow"><span class="chi wdark"><span class="material-symbols-outlined">monitoring</span></span><div><h2 class="cht">Recruiter Snapshot</h2><p class="chs">Role fit, availability, and verified credentials.</p></div></div></div>
+<div class="gr2s">
+<div class="wdark mb"><div class="mt"><span>Systems Built</span><span class="material-symbols-outlined i15 cis">layers</span></div><span class="mv">4 Shipped</span><span class="ms">Solo End-to-End Builds</span></div>
+<div class="wdark mb"><div class="mt"><span>Core Stack</span><span class="material-symbols-outlined i15 cis">memory</span></div><span class="mv">16 Tools</span><span class="ms">Java, Next.js, AI, K8s</span></div>
+<div class="wdark mb"><div class="mt"><span>Availability</span><span class="material-symbols-outlined i15 cis">calendar_month</span></div><span class="mv">Summer 2027</span><span class="ms">Co-op &amp; Remote Intern</span></div>
+<div class="wdark mb"><div class="mt"><span>Target Roles</span><span class="material-symbols-outlined i15 cis">public</span></div><span class="mv">SWE / Backend</span><span class="ms">Chennai · BLR · Remote</span></div>
+</div>
+<div class="df"><div class="wdark fm"><span class="fmk">Roll ID</span><span class="fmv mono">1012402028</span></div><div class="wdark fm"><span class="fmk">Graduating</span><span class="fmv mono">May 2028</span></div><div class="wdark fm"><span class="fmk">Hometown</span><span class="fmv">Nagari, AP</span></div></div>
+</aside>
+</div>
+<div class="gr4">
+<article class="card cc"><div class="cl stage"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot"></div><div><span class="eye">Backend</span><h3 class="cts">Microservices &amp; APIs</h3><p class="csx">Java, Spring Boot, OAuth2, Redis</p></div></article>
+<article class="card cc"><div class="cl stage"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React"></div><div><span class="eye">Frontend</span><h3 class="cts">Next.js &amp; React UI</h3><p class="csx">TypeScript, SSR, Tailwind CSS</p></div></article>
+<article class="card cc"><div class="cl stage"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI"></div><div><span class="eye">Applied AI</span><h3 class="cts">Agentic AI &amp; RAG</h3><p class="csx">Python, FastAPI, Vector Eval</p></div></article>
+<article class="card cc"><div class="cl clw stage"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS"></div><div><span class="eye">Cloud</span><h3 class="cts">Cloud &amp; GitOps</h3><p class="csx">AWS, Docker, Kubernetes, CI/CD</p></div></article>
+</div>
+</section>
+<section id="projects" class="sec">
+<header class="ph"><div><div class="bc pill">Selected Engineering Work</div><h1 class="pt">Featured <span class="pti">Systems</span></h1></div><span class="sp btn"><span class="dot"></span>4 Shipped Systems · Solo Builds</span></header>
+<div class="gr2">
+<article class="card pad">
+<div class="prh"><div class="row g12 grow"><div class="cl stage"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot"></div><div class="grow"><div class="row g6 wrap"><span class="eye">Fintech · Solo</span><span class="prs">· Microservices · OpenAPI 3.0 · JUnit 5</span></div><h2 class="prt">Distributed FinTech Ledger</h2></div></div><span class="well mp">OAuth2 + JUnit 5</span></div>
+<p class="prd">Idempotent payment &amp; expense workflows with OAuth2/JWT security, automated JUnit 5 integration suites, and OpenAPI 3.0 contracts.</p>
+<div class="gr2s"><div class="well ck"><span class="material-symbols-outlined i16 ce">check_circle</span><span>OAuth2 + Stateless JWT Guards</span></div><div class="well ck"><span class="material-symbols-outlined i16 ce">check_circle</span><span>Idempotent REST + JUnit 5</span></div></div>
+<div class="prf"><div class="row wrap g6"><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java">Java</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot">Spring Boot</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="Next.js">Next.js</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript">TypeScript</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL">PostgreSQL</span></div><span class="idx">01</span></div>
+</article>
+<article class="card pad">
+<div class="prh"><div class="row g12 grow"><div class="cl stage"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="Redis"></div><div class="grow"><div class="row g6 wrap"><span class="eye">Concurrency · Solo</span><span class="prs">· Distributed Cache · Optimistic Locks</span></div><h2 class="prt">High-Throughput Booking Engine</h2></div></div><span class="well mp">&lt; 10ms Cache Hit</span></div>
+<p class="prd">Fault-tolerant booking and order orchestration with RBAC, optimistic locking, and write-through Redis caching for sub-10ms reads.</p>
+<div class="gr2s"><div class="well ck"><span class="material-symbols-outlined i16 ce">check_circle</span><span>Redis Cache + Optimistic Locks</span></div><div class="well ck"><span class="material-symbols-outlined i16 ce">check_circle</span><span>Transactional State Machine</span></div></div>
+<div class="prf"><div class="row wrap g6"><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java">Java</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot">Spring Boot</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL">PostgreSQL</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="Redis">Redis</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker">Docker</span></div><span class="idx">02</span></div>
+</article>
+<article class="card pad">
+<div class="prh"><div class="row g12 grow"><div class="cl stage"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI"></div><div class="grow"><div class="row g6 wrap"><span class="eye">Agentic AI · Solo</span><span class="prs">· Hybrid Retrieval · Inline Citations</span></div><h2 class="prt">Agentic RAG Knowledge Copilot</h2></div></div><span class="well mp">Grounded Eval</span></div>
+<p class="prd">Multi-step document ingestion, hybrid semantic retrieval, inline source citations, groundedness evaluation, and RBAC access scoping.</p>
+<div class="gr2s"><div class="well ck"><span class="material-symbols-outlined i16 ce">check_circle</span><span>Hybrid Vector + Rerank RAG</span></div><div class="well ck"><span class="material-symbols-outlined i16 ce">check_circle</span><span>Automated Eval &amp; Guardrails</span></div></div>
+<div class="prf"><div class="row wrap g6"><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python">Python</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI">FastAPI</span><span class="pill tp"><img src="https://cdn.worldvectorlogo.com/logos/openai-2.svg" alt="LLM API">LLM API</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="Embeddings">Embeddings</span></div><span class="idx">03</span></div>
+</article>
+<article class="card pad">
+<div class="prh"><div class="row g12 grow"><div class="cl clw stage"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS"></div><div class="grow"><div class="row g6 wrap"><span class="eye">GitOps · Solo</span><span class="prs">· Kubernetes · CI/CD · Telemetry</span></div><h2 class="prt">Cloud-Native GitOps &amp; Observability</h2></div></div><span class="well mp">Zero-Downtime</span></div>
+<p class="prd">Zero-downtime containerized AWS &amp; Kubernetes delivery via GitHub Actions, structured telemetry, health probes, and auto-scaling.</p>
+<div class="gr2s"><div class="well ck"><span class="material-symbols-outlined i16 ce">check_circle</span><span>GitHub Actions → K8s Rollout</span></div><div class="well ck"><span class="material-symbols-outlined i16 ce">check_circle</span><span>OpenTelemetry Logs &amp; Probes</span></div></div>
+<div class="prf"><div class="row wrap g6"><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker">Docker</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg" alt="Kubernetes">Kubernetes</span><span class="pill tp"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS">AWS</span><span class="pill tp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="GitHub Actions">GitHub Actions</span></div><span class="idx">04</span></div>
+</article>
+</div>
+</section>
+<section id="stack" class="sec">
+<header class="ph"><div><div class="bc pill">Core Engineering Capabilities</div><h1 class="pt">Technical <span class="pti">Stack</span></h1></div><span class="sp btn"><span class="dot"></span>16 Core Technologies</span></header>
+<div class="gr2">
+<section class="card pad"><div class="ch"><div class="row g12 grow"><span class="chi pill"><span class="material-symbols-outlined">dns</span></span><div><h2 class="cht">Backend &amp; Data</h2><p class="chs">Microservices, OAuth2/JWT, schemas &amp; caching.</p></div></div><span class="pill eye ptag">4 Tools</span></div><div class="sgrid"><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java"></span><div><div class="skn">Java</div><div class="skr">OOP &amp; Concurrency</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot"></span><div><div class="skn">Spring Boot</div><div class="skr">REST &amp; Security</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL"></span><div><div class="skn">PostgreSQL</div><div class="skr">ACID &amp; Indexing</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="Redis"></span><div><div class="skn">Redis</div><div class="skr">In-Memory Cache</div></div></div></div></section>
+<section class="card pad"><div class="ch"><div class="row g12 grow"><span class="chi pill"><span class="material-symbols-outlined">neurology</span></span><div><h2 class="cht">AI &amp; RAG Services</h2><p class="chs">Agentic workflows, vectors &amp; LLM evals.</p></div></div><span class="pill eye ptag">4 Tools</span></div><div class="sgrid"><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"></span><div><div class="skn">Python</div><div class="skr">AI &amp; Scripting</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg" alt="FastAPI"></span><div><div class="skn">FastAPI</div><div class="skr">Async Inference API</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.worldvectorlogo.com/logos/openai-2.svg" alt="LLM API"></span><div><div class="skn">LLM API</div><div class="skr">Agents &amp; Tooling</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="Embeddings"></span><div><div class="skn">Embeddings</div><div class="skr">Hybrid Vector RAG</div></div></div></div></section>
+<section class="card pad"><div class="ch"><div class="row g12 grow"><span class="chi pill"><span class="material-symbols-outlined">web</span></span><div><h2 class="cht">Frontend UI</h2><p class="chs">SSR, type-safe components &amp; styling.</p></div></div><span class="pill eye ptag">4 Tools</span></div><div class="sgrid"><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript"></span><div><div class="skn">TypeScript</div><div class="skr">Strict Type Safety</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React"></span><div><div class="skn">React</div><div class="skr">Component UI</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="Next.js"></span><div><div class="skn">Next.js</div><div class="skr">SSR &amp; App Router</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS"></span><div><div class="skn">Tailwind CSS</div><div class="skr">Design Systems</div></div></div></div></section>
+<section class="card pad"><div class="ch"><div class="row g12 grow"><span class="chi pill"><span class="material-symbols-outlined">cloud</span></span><div><h2 class="cht">Cloud &amp; DevOps</h2><p class="chs">Containers, orchestration, CI/CD &amp; Linux.</p></div></div><span class="pill eye ptag">4 Tools</span></div><div class="sgrid"><div class="pill skp"><span class="well ski"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS"></span><div><div class="skn">AWS</div><div class="skr">Cloud Infrastructure</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker"></span><div><div class="skn">Docker</div><div class="skr">Containerization</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg" alt="Kubernetes"></span><div><div class="skn">Kubernetes</div><div class="skr">Orchestration</div></div></div><div class="pill skp"><span class="well ski"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="GitHub Actions"></span><div><div class="skn">GitHub Actions</div><div class="skr">CI/CD Pipelines</div></div></div></div></section>
+</div>
+</section>
+<section id="dsa" class="sec">
+<header class="ph"><div><div class="bc pill">Delivery &amp; Algorithmic Foundations</div><h1 class="pt">Cloud &amp; <span class="pti">Java DSA</span></h1></div><span class="sp btn"><span class="dot"></span>CI/CD &amp; Interview Ready</span></header>
+<section class="card pad">
+<div class="ch"><div class="row g12 grow"><span class="chi pill"><span class="material-symbols-outlined">deployed_code</span></span><div><h2 class="cht">Cloud-Native GitOps Pipeline</h2><p class="chs">Automated CI/CD, containerization, orchestration, and cloud observability.</p></div></div><span class="pill fb">Code → CI → Container → K8s / AWS</span></div>
+<div class="pipe">
+<div class="stage sb"><div class="btw"><span class="eye">01</span><span class="dot dsm"></span></div><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub"><div><h3 class="st">Git &amp; Source</h3><p class="ss">PRs, Branching &amp; Reviews</p></div></div>
+<span class="pill sa"><span class="material-symbols-outlined">arrow_forward</span></span>
+<div class="stage sb"><div class="btw"><span class="eye">02</span><span class="dot dsm"></span></div><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="GitHub Actions"><div><h3 class="st">CI/CD &amp; Security</h3><p class="ss">JUnit, Lint &amp; Image Scan</p></div></div>
+<span class="pill sa"><span class="material-symbols-outlined">arrow_forward</span></span>
+<div class="stage sb"><div class="btw"><span class="eye">03</span><span class="dot dsm"></span></div><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker"><div><h3 class="st">Container Build</h3><p class="ss">Multi-stage OCI Images</p></div></div>
+<span class="pill sa"><span class="material-symbols-outlined">arrow_forward</span></span>
+<div class="stage sb"><div class="btw"><span class="eye">04</span><span class="dot dsm"></span></div><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS"><div><h3 class="st">AWS + Kubernetes</h3><p class="ss">Rollouts, Probes &amp; Logs</p></div></div>
+</div>
+</section>
+<div class="gr12">
+<article class="c7 card pad">
+<div class="ch"><div class="row g12 grow"><span class="chi pill"><span class="material-symbols-outlined">terminal</span></span><div><h2 class="cht">Java Algorithms &amp; Data Structures</h2><p class="chs">Core algorithmic patterns and data structures in clean, testable Java.</p></div></div><span class="pill eye ptag">6 Patterns</span></div>
+<div class="gr2s">
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">tag</span></span><div><div class="st">Arrays &amp; Hashing</div><div class="csx">O(1) Lookup &amp; Frequency</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">account_tree</span></span><div><div class="st">Trees &amp; BSTs</div><div class="csx">Traversals &amp; Balanced Search</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">hub</span></span><div><div class="st">Graphs &amp; BFS/DFS</div><div class="csx">Shortest Path &amp; Topological</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">replay</span></span><div><div class="st">Backtracking &amp; Search</div><div class="csx">State-Space Exploration</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">grid_view</span></span><div><div class="st">Dynamic Programming</div><div class="csx">Memoization &amp; Tabulation</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">linear_scale</span></span><div><div class="st">Sliding Window</div><div class="csx">Linear-Time Subarrays</div></div></div>
+</div>
+</article>
+<article class="c5 dark pad">
+<div class="ch chd"><div class="row g12 grow"><span class="chi wdark"><span class="material-symbols-outlined">verified</span></span><div><h2 class="cht">Interview &amp; Code Readiness</h2><p class="chs">Technical screening standards and code hygiene.</p></div></div></div>
+<div class="col g8 grow">
+<div class="wdark dr"><div class="row g8"><span class="dri"><span class="material-symbols-outlined i17">code</span></span><span class="drl">Primary Language</span></div><span class="drv">Java 21 (DSA &amp; OOP)</span></div>
+<div class="wdark dr"><div class="row g8"><span class="dri"><span class="material-symbols-outlined i17">speed</span></span><span class="drl">Complexity</span></div><span class="drv">Optimal Time &amp; Space</span></div>
+<div class="wdark dr"><div class="row g8"><span class="dri"><span class="material-symbols-outlined i17">fact_check</span></span><span class="drl">Testing &amp; CI</span></div><span class="drv">JUnit 5 · Automated Checks</span></div>
+<div class="wdark dr"><div class="row g8"><span class="dri"><span class="material-symbols-outlined i17">dns</span></span><span class="drl">System Design</span></div><span class="drv">REST, Caching &amp; Locks</span></div>
+</div>
+</article>
+</div>
+</section>
+<section id="education" class="sec">
+<header class="ph"><div><div class="bc pill">Academic Credentials</div><h1 class="pt">Academic <span class="pti">Foundation</span></h1></div><span class="sp btn"><span class="dot"></span>Class of 2028</span></header>
+<section class="card eh">
+<div class="col g8 grow"><div class="row wrap g8"><span class="pill etag"><span class="material-symbols-outlined i15 ci">account_balance</span>YSREC · YVU</span><span class="otag otags">3rd Year CSE</span></div><h2 class="et">YSR Engineering College</h2><p class="el"><span class="material-symbols-outlined i18 cs">location_on</span><span>Yogi Vemana University · Proddatur, Andhra Pradesh</span></p><p class="ed">Pursuing B.Tech in Computer Science &amp; Engineering with a focus on distributed systems, cloud-native architecture, algorithms, and applied AI.</p></div>
+<div class="ea"><div class="dark db"><div class="dbi"><span class="material-symbols-outlined">school</span></div><div><div class="fmk">Degree Program</div><div class="cts">B.Tech CSE</div><div class="dy">2024 – 2028</div></div></div><div class="pill rb"><span class="row g6 cs"><span class="material-symbols-outlined i15">badge</span>Roll ID</span><strong>1012402028</strong></div></div>
+</section>
+<div class="gr12">
+<article class="c7 card pad">
+<div class="ch"><div class="row g12 grow"><span class="chi pill"><span class="material-symbols-outlined">menu_book</span></span><div><h2 class="cht">Core CS Coursework</h2><p class="chs">Foundational computer science subjects and systems engineering.</p></div></div><span class="pill eye ptag">6 Core</span></div>
+<div class="gr2s">
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">account_tree</span></span><div><div class="st">Data Structures &amp; Algorithms</div><div class="csx">Complexity &amp; Problem Solving</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">code</span></span><div><div class="st">Object-Oriented Programming</div><div class="csx">Java, Design Patterns &amp; OOP</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">database</span></span><div><div class="st">Database Management Systems</div><div class="csx">SQL, Indexing &amp; ACID</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">terminal</span></span><div><div class="st">Operating Systems &amp; Linux</div><div class="csx">Processes, Memory &amp; Shell</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">hub</span></span><div><div class="st">Computer Networks</div><div class="csx">TCP/IP, HTTP &amp; Protocols</div></div></div>
+<div class="well it"><span class="pill itb"><span class="material-symbols-outlined i18">architecture</span></span><div><div class="st">Software Engineering</div><div class="csx">System Design, CI/CD &amp; Testing</div></div></div>
+</div>
+</article>
+<article class="c5 dark pad">
+<div class="ch chd"><div class="row g12 grow"><span class="chi wdark"><span class="material-symbols-outlined">verified</span></span><div><h2 class="cht">Academic &amp; Hiring Details</h2><p class="chs">Graduation timeline and internship eligibility.</p></div></div></div>
+<div class="col g8 grow">
+<div class="wdark dr"><div class="row g8"><span class="dri"><span class="material-symbols-outlined i17">workspace_premium</span></span><span class="drl">Expected Grad</span></div><span class="drv">May 2028 (3rd Year)</span></div>
+<div class="wdark dr"><div class="row g8"><span class="dri"><span class="material-symbols-outlined i17">calendar_month</span></span><span class="drl">Internship Window</span></div><span class="drv">Summer 2027 / Remote</span></div>
+<div class="wdark dr"><div class="row g8"><span class="dri"><span class="material-symbols-outlined i17">account_balance</span></span><span class="drl">University</span></div><span class="drv">Yogi Vemana Univ.</span></div>
+<div class="wdark dr"><div class="row g8"><span class="dri"><span class="material-symbols-outlined i17">home_pin</span></span><span class="drl">Hometown</span></div><span class="drv">Nagari, Andhra Pradesh</span></div>
+</div>
+</article>
+</div>
+</section>
+<section id="contact" class="sec">
+<header class="ph"><div><div class="bc pill">Direct Channels</div><h1 class="pt">Contact &amp; <span class="pti">Social</span></h1></div><span class="sp btn"><span class="dot"></span>2027 Internships · Open</span></header>
+<div class="gr12">
+<section class="c5 dark pad">
+<div class="col g8"><div class="btw wrap g6"><span class="wdark cchip"><span class="dot"></span>Open for Internships</span><span class="wdark cloc">Chennai · BLR · Remote</span></div><h2 class="ct">Get in Touch</h2><p class="csub">Available for SWE internships &amp; co-op roles (Class of 2028).</p><p class="cdesc">Looking to contribute to <strong>backend, full-stack, or applied AI</strong> engineering teams in Chennai, Bengaluru, or remote-first organizations.</p></div>
+<div class="gr2s">
+<div class="wdark mb"><div class="mt"><span>Primary Stack</span><span class="material-symbols-outlined i15 cis">code</span></div><span class="mv mvs">Java · Next.js · AI</span></div>
+<div class="wdark mb"><div class="mt"><span>Work Mode</span><span class="material-symbols-outlined i15 cis">public</span></div><span class="mv mvs">On-site · Remote</span></div>
+<div class="wdark mb"><div class="mt"><span>Availability</span><span class="material-symbols-outlined i15 cis">calendar_month</span></div><span class="mv mvs ceb">Summer 2027</span></div>
+<div class="wdark mb"><div class="mt"><span>Response</span><span class="material-symbols-outlined i15 cis">schedule</span></div><span class="mv mvs">&lt; 24 Hours</span></div>
+</div>
+<div class="cfw"><div class="wdark cfr"><span class="cdm">Target Roles</span><strong>SWE Intern · Backend · Full-Stack</strong></div><div class="wdark cfr"><span class="cdm">Locations</span><strong>Chennai · Bengaluru · Remote</strong></div></div>
+</section>
+<div class="c7 gr2">
+<a href="mailto:nagarajan.ak786@gmail.com" class="card ccard"><div class="btw"><div class="stage clogo"><img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg" alt="Email"></div><span class="well eye ptag">Direct Email</span></div><div><div class="csx">Email Me</div><h3 class="cval">nagarajan.ak786@gmail.com</h3><p class="csx">Preferred channel · Replies within 24 hours</p></div><div class="cf"><span class="ccta">Send Message</span><span class="btn ac"><span class="material-symbols-outlined i16">arrow_outward</span></span></div></a>
+<a href="tel:+919344082260" class="card ccard"><div class="btw"><div class="stage clogo"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Samsung_Phone_icon_%282025%E2%80%932026%29.svg" alt="Phone"></div><span class="well eye ptag">Phone / WhatsApp</span></div><div><div class="csx">Call Directly</div><h3 class="cval">+91 9344082260</h3><p class="csx">Available IST 9:00 AM – 8:00 PM</p></div><div class="cf"><span class="ccta">Call Now</span><span class="btn ac"><span class="material-symbols-outlined i16">arrow_outward</span></span></div></a>
+<a href="https://github.com/aknagarajan2007" class="card ccard"><div class="btw"><div class="stage clogo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="GitHub"></div><span class="well eye ptag">Source &amp; CI/CD</span></div><div><div class="csx">GitHub Profile</div><h3 class="cval">github.com/aknagarajan2007</h3><p class="csx">Microservices, RAG &amp; Kubernetes repos</p></div><div class="cf"><span class="ccta">View Repos</span><span class="btn ac"><span class="material-symbols-outlined i16">arrow_outward</span></span></div></a>
+<a href="https://www.linkedin.com/in/ak-nagarajan-069b67429" class="card ccard"><div class="btw"><div class="stage clogo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg" alt="LinkedIn"></div><span class="well eye ptag">Professional Network</span></div><div><div class="csx">LinkedIn</div><h3 class="cval">AK Nagarajan</h3><p class="csx">B.Tech CSE · YSR Engineering College</p></div><div class="cf"><span class="ccta">Connect</span><span class="btn ac"><span class="material-symbols-outlined i16">arrow_outward</span></span></div></a>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+const L=[...document.querySelectorAll('.dl')],P=[...document.querySelectorAll('.sec')],go=(id,p)=>{const t=P.some(x=>x.id===id)?id:'profile';P.forEach(x=>x.classList.toggle('on',x.id===t));L.forEach(a=>{const on=a.hash==='#'+t;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(p&&location.hash!=='#'+t)history.replaceState(null,'','#'+t);scrollTo(0,0)};document.querySelector('.dock').onclick=e=>{const a=e.target.closest('.dl');if(a){e.preventDefault();go(a.hash.slice(1),1)}};onhashchange=()=>go(location.hash.slice(1));go(location.hash.slice(1));
+</script>
 </body>
 </html>
